@@ -27,12 +27,20 @@ add_filter( 'qwc_hide_billing_fields', 'display_billing_country', 10, 1 );
 ```
 
 In the above example, we wish to display the country field in the Billing section at Checkout. Hence the field should be unset from the array to ensure it is not hidden.
+
 Fields which can be displayed & their respective keys:
+
 Company name - billing_company
+
 Street Address 1 - billing_address_1
+
 Street Address 2 - billing_address_2
+
 State - billing_state
+
 Town/City - billing_city
+
 PIN/ZIP - billing_postcode
+
 Country/Region - billing_country
 ***
