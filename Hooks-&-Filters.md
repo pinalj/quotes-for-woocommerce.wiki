@@ -44,3 +44,12 @@ PIN/ZIP - billing_postcode
 
 Country/Region - billing_country
 ***
+### Change conflict message displayed on the Cart page when products containing quotes and without quotes are added at the same time.
+```
+function change_conflict_message( $message ) {
+	$message = __( 'This is a custom message displayed for conflicting products.','quote-wc' );
+	return $message;
+}
+add_filter( 'qwc_cart_conflict_msg', 'change_conflict_message', 10, 1 );
+```
+***
