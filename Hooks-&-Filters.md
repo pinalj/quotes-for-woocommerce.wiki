@@ -53,3 +53,16 @@ function change_conflict_message( $message ) {
 add_filter( 'qwc_cart_conflict_msg', 'change_conflict_message', 10, 1 );
 ```
 ***
+### Change page title for Checkout page and Pay for order page.
+```
+function change_title( $title, $endpoint, $order_status) {
+	if ( 'order-received' === $endpoint ) {
+		return $title;
+	} else if ( 'order-pay' === $endpoint ) {
+		return __( 'Pay for the Order', 'quote-wc' );
+	}
+	return $title;
+}
+add_filter( 'qwc_change_checkout_page_title', 'change_title', 10, 3 );
+```
+***
