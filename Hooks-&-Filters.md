@@ -14,6 +14,16 @@ add_filter( 'qwc_product_quote_enabled', 'check_stock_status', 10, 2 );
 
 In the above example, if a product is available and in stock, the quote setting status is returned as is. If not (i.e. out of stock or backorders etc.) then quote is enabled for the product.
 ***
+### Modify email templates
+
+1. WordPress Dashboard > WooCommerce > Settings > Emails
+2. Click on the Manage button for the email you wish to modify
+3. Scroll down and click on Copy file to theme button.
+4. This will create a copy of the email in wp-content/themes/<your active theme>/quotes-for-wc/emails/
+5. Edit the PHP file as needed.
+
+***
+
 
 ### Display country field in Billing at Checkout when 'Hide Address fields at Checkout' is enabled.
 
