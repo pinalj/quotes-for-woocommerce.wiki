@@ -66,3 +66,12 @@ function change_title( $title, $endpoint, $order_status) {
 add_filter( 'qwc_change_checkout_page_title', 'change_title', 10, 3 );
 ```
 ***
+### Modify the Payment method name.
+
+```
+function change_method_name ( $name ) {
+    return __( 'New Name', 'quote-wc' );
+}
+add_filter( 'qwc_payment_method_name', 'change_method_name', 10, 1 );
+```
+***
