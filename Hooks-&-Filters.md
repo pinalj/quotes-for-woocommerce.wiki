@@ -83,3 +83,27 @@ add_filter( 'qwc_payment_method_name', 'change_method_name', 10, 1 );
 5. Edit the PHP file as needed.
 
 ***
+### Modify the quote status for which the Quote Sent email should be sent to the customer.
+
+By default the email is sent for the status 'quote-pending'. In the example below, we are adding the status 'quote-complete'.
+```
+function qwc_status_change( $status ) {
+	array_push( $status, 'quote-complete' );
+	return $status;
+}
+add_filter( 'qwc_request_sent_allowed_status', 'qwc_status_change', 10, 1 );
+```
+
+***
+### Modify the quote status for which the Quote Received email should be sent to the admin.
+
+By default the email is sent for the status 'quote-pending'. In the example below, we are adding the status 'quote-complete'.
+```
+function qwc_status_change( $status ) {
+	array_push( $status, 'quote-complete' );
+	return $status;
+}
+add_filter( 'qwc_request_new_quote_allowed_status', 'qwc_status_change', 10, 1 );
+```
+
+***
