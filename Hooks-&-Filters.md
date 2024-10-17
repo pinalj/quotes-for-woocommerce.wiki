@@ -107,3 +107,35 @@ add_filter( 'qwc_request_new_quote_allowed_status', 'qwc_status_change', 10, 1 )
 ```
 
 ***
+### Modify the list of fields displayed at Checkout when 'Hide Address fields at Checkout' setting is enabled
+
+By default, the first name, last name, email and phone field are displayed when the setting is on. Use the below filters to display/hide additional fields as desired.
+
+e.g. Display the Company name field.
+```
+function display_company( $fields ) {
+    unset( $fields['billing_company'] );
+    return $fields;
+}
+add_filter( 'qwc_hide_billing_fields_at_checkout', 'display_company', 10, 1 );
+```
+
+```
+function display_billing( $fields ) {
+    unset( $fields['billing_company'] );
+    return $fields;
+}
+add_filter( 'qwc_hide_billing_fields', 'display_billing', 10, 1 );
+```
+
+List of fields available:
+```
+'billing_company' - Billing Company
+'billing_address_1' - Address field 1
+'billing_address_2' - Address field 2
+'billing_state' - Billing State
+'billing_city' - Billing City
+'billing_postcode' - Billing Postcode
+'billing_country' - Billing Country
+```
+***
