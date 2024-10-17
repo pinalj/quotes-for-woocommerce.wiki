@@ -111,10 +111,10 @@ add_filter( 'qwc_request_new_quote_allowed_status', 'qwc_status_change', 10, 1 )
 
 By default, the first name, last name, email and phone field are displayed when the setting is on. Use the below filters to display/hide additional fields as desired.
 
-e.g. Display the Company name field.
+e.g. Display the country field.
 ```
 function display_company( $fields ) {
-    unset( $fields['billing_company'] );
+    unset( $fields['billing_country'] );
     return $fields;
 }
 add_filter( 'qwc_hide_billing_fields_at_checkout', 'display_company', 10, 1 );
@@ -122,7 +122,7 @@ add_filter( 'qwc_hide_billing_fields_at_checkout', 'display_company', 10, 1 );
 
 ```
 function display_billing( $fields ) {
-    unset( $fields['billing_company'] );
+    unset( $fields['billing_country'] );
     return $fields;
 }
 add_filter( 'qwc_hide_billing_fields', 'display_billing', 10, 1 );
