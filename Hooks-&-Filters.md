@@ -139,3 +139,26 @@ List of fields available:
 'billing_country' - Billing Country
 ```
 ***
+### Change default order status assigned to quote orders.
+By default the plugin assigns the order status 'Pending Payment' to quote orders when the order is created. Use the below hook to change the same.
+
+```
+function qwc_modify_order_status( $order_id ) {
+
+	if ( $order_id > 0 ) {
+		$_order = wc_get_order( $order_id );
+		if ( $_order ) {
+
+			// check if order status is pending payment & quote meta is found for the order.
+			if ( in_array( $_order->get_status(), array( 'checkout-draft', 'pending' ) ) && 'quote-pending' === $_order->get_meta( '_quote_status' ) ) {
+				$_order->update_status( 'wc-quotation' ); // change the order status slug as needed. wc-quotation is an example slug.
+				$_order->save();
+			}
+		}
+	}
+}
+add_action( 'qwc_update_quote_order_status', 'qwc_modify_order_status', 10, 1 );
+```
+
+**NOTE:** The above code works only for legacy Checkout page and not Checkout Blocks.
+***
