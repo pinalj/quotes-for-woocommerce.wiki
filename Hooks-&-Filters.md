@@ -162,3 +162,16 @@ add_action( 'qwc_update_quote_order_status', 'qwc_modify_order_status', 10, 1 );
 
 **NOTE:** The above code works only for legacy Checkout page and not Checkout Blocks.
 ***
+### Modify price display for quote products
+The Quotes plugin hides product prices by default when quotation is enabled for a given product. It also provides a setting 'Enable Price Display' to modify this behaviour. The below hook is used by the Pro version for some features.
+
+```
+function hide_price( $quote_enabled, $product_id ) {
+... perform custom checks as needed.... return true if quotes are enabled for the product.
+... the plugin will display/hide the price based on the setting...
+$quote_enabled = true;
+return $quote_enabled;
+}
+add_filter( 'qwc_hide_prices', 'hide_price', 10, 2 );
+```
+***
