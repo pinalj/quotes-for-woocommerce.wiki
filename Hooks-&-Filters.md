@@ -169,9 +169,28 @@ The Quotes plugin hides product prices by default when quotation is enabled for 
 function hide_price( $quote_enabled, $product_id ) {
 ... perform custom checks as needed.... return true if quotes are enabled for the product.
 ... the plugin will display/hide the price based on the setting...
-$quote_enabled = true;
-return $quote_enabled;
+    $quote_enabled = true;
+    return $quote_enabled;
 }
 add_filter( 'qwc_hide_prices', 'hide_price', 10, 2 );
 ```
 ***
+### Display item SKU in emails.
+From version 2.8 onwards, the plugin will display the item SKU in emails sent to the admin. The SKU will **NOT** be displayed for emails sent to customer (we are following the WooCommerce behavior). This can be modified using the hook below.
+
+Example: Display the item SKU in the request sent notification sent to the customer.
+
+```
+function display_sku( $display, $email_id ) {
+	if ( 'qwc_request_sent' === $email_id ) {
+		$display = true;
+	}
+	return $display;
+}
+add_filter( 'qwc_show_sku', 'display_sku', 10, 2 );
+```
+
+Email ID & default SKU display status:
+1. Request for New Quote - `qwc_req_new_quote` - true
+2. New Quote Request Sent - `qwc_request_sent` - false
+3. Send Quote - `qwc_send_quote` - false
